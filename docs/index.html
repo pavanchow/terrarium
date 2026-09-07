@@ -6,6 +6,7 @@
 <title>Terrarium: a from-scratch sandbox that runs untrusted scripts safely, in Rust</title>
 <meta name="description" content="Terrarium by Pavan Nallamothu: a from-scratch scripting sandbox in pure Rust that runs untrusted code without letting it hang you, exhaust your memory, blow your stack, or touch anything you did not hand it. Fuel bounds time, a byte budget bounds allocation, a depth cap bounds recursion, and capabilities gate every effect.">
 <meta name="author" content="Pavan Nallamothu (pavanchow)">
+<meta name="keywords" content="sandbox, untrusted code, capability security, fuel metering, memory budget, resource limits, call depth cap, interpreter, scripting language, typed trap, containment, fuzzing, deterministic, dependency free, Rust, Pavan Nallamothu, pavanchow">
 <link rel="canonical" href="https://pavanchow.github.io/terrarium/">
 <link rel="icon" type="image/svg+xml" href="logo.svg">
 <link rel="author" href="https://github.com/pavanchow">
@@ -17,7 +18,7 @@
 <meta name="twitter:title" content="Terrarium: a from-scratch sandbox that runs untrusted scripts safely, in Rust">
 <meta name="twitter:description" content="Type a script, set the limits, grant what you choose, and watch the sandbox contain it: a value or a typed trap, never a hang or an escape.">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Terrarium","applicationCategory":"DeveloperApplication","operatingSystem":"Cross-platform","description":"Terrarium is a from-scratch scripting sandbox in pure Rust that runs untrusted code safely. Every evaluation step costs fuel, allocations are charged against a byte budget, recursion is depth capped, and effects are reachable only through granted capabilities. For any input script it returns a value or a typed trap, never a panic, hang, host stack overflow, or capability escape.","url":"https://pavanchow.github.io/terrarium/","author":{"@type":"Person","name":"Pavan Nallamothu"},"programmingLanguage":"Rust","codeRepository":"https://github.com/pavanchow/terrarium","license":"https://opensource.org/licenses/MIT"}
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Terrarium","applicationCategory":"DeveloperApplication","softwareVersion":"0.1.0","operatingSystem":"Cross-platform","description":"Terrarium is a from-scratch scripting sandbox in pure Rust that runs untrusted code safely. Every evaluation step costs fuel, allocations are charged against a byte budget, recursion is depth capped, and effects are reachable only through granted capabilities. For any input script it returns a value or a typed trap, never a panic, hang, host stack overflow, or capability escape.","url":"https://pavanchow.github.io/terrarium/","author":{"@type":"Person","name":"Pavan Nallamothu"},"programmingLanguage":"Rust","codeRepository":"https://github.com/pavanchow/terrarium","license":"https://opensource.org/licenses/MIT"}
 </script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Person","name":"Pavan Nallamothu","alternateName":"pavanchow","url":"https://github.com/pavanchow","sameAs":["https://github.com/pavanchow","https://hackerone.com/pavanchow"]}
@@ -262,6 +263,30 @@
   footer.site .name { color: var(--text); font-weight: 600; }
   footer.site p + p { margin-top: 10px; }
   @media (max-width: 640px) { .hero { padding: 56px 24px 18px; } section.narr { padding: 54px 0; } }
+
+  nav .v { color: var(--muted); font-family: var(--mono); font-size: 12px; }
+  .cmp { max-width: 820px; margin: 36px auto 0; }
+  .cmp .r { display: grid; grid-template-columns: minmax(150px,1fr) 2fr; gap: 14px 34px; padding: 22px 0; border-top: 1px solid var(--border); }
+  .cmp .r:first-child { border-top: none; }
+  .cmp .r b { font-size: 17px; color: var(--text); }
+  .cmp .r p { color: var(--muted); margin: 0; }
+  .cmp .r.self b { color: var(--accent); }
+  @media (max-width: 640px) { .cmp .r { grid-template-columns: 1fr; gap: 6px; } }
+  .pgrid { display: grid; grid-template-columns: repeat(2,1fr); gap: 16px; max-width: 900px; margin: 40px auto 0; }
+  @media (max-width: 640px) { .pgrid { grid-template-columns: 1fr; } }
+  .pcard { background: var(--panel-2); border: 1px solid var(--border); border-radius: 14px; padding: 20px; }
+  .pcard h3 { font-family: var(--mono); font-size: 15px; margin: 0 0 8px; display: flex; align-items: center; gap: 9px; color: var(--text); }
+  .pcard p { color: var(--muted); font-size: 14.5px; margin: 0; }
+  .ptag { font-size: 10.5px; font-weight: 700; padding: 2px 8px; border-radius: 6px; text-transform: uppercase; letter-spacing: .04em; border: 1px solid var(--border); color: var(--muted); }
+  .ptag.ok { color: var(--ok); border-color: var(--ok); }
+  .ptag.trap { color: var(--trap); border-color: var(--trap); }
+  .srf { max-width: 820px; margin: 36px auto 28px; }
+  .srf .r { display: grid; grid-template-columns: minmax(150px,1fr) 2fr; gap: 14px 34px; padding: 22px 0; border-top: 1px solid var(--border); }
+  .srf .r:first-child { border-top: none; }
+  .srf .r b { font-size: 17px; color: var(--text); }
+  .srf .r p { color: var(--muted); margin: 0; }
+  @media (max-width: 640px) { .srf .r { grid-template-columns: 1fr; gap: 6px; } }
+  .caption { font-family: var(--mono); font-size: 12px; color: var(--muted); text-align: center; margin: 22px auto 0; max-width: 760px; }
 </style>
 </head>
 <body>
@@ -272,8 +297,11 @@
   <div class="links">
     <a href="#sim">Sandbox</a>
     <a href="#proof">Proof</a>
+    <a href="#compare">Compare</a>
+    <a href="#primitives">Primitives</a>
     <a href="#use">Use it</a>
     <a class="gh" href="https://github.com/pavanchow/terrarium">GitHub</a>
+    <span class="v">v0.1.0</span>
     <button class="theme-toggle" id="themeToggle" type="button">Toggle theme</button>
   </div>
 </div></nav>
@@ -332,6 +360,7 @@
       <div class="output" id="output"><span class="empty">No output. Grant print and call it to see lines here.</span></div>
     </section>
   </div>
+  <p class="caption">Runs fully client-side, nothing leaves the page. A faithful JavaScript port of the Rust sandbox, with the same traps, the same gates, and the same containment behavior.</p>
 </main>
 
 <section id="proof" class="narr"><div class="wrap">
@@ -343,8 +372,39 @@ fuzz report: seeds=5 iterations=10000 <span class="g">host_panics=0 hangs=0 esca
   <p class="lead" style="margin-top:26px">An infinite loop traps <code>OutOfFuel</code>. An allocation bomb traps <code>OutOfMemory</code> before it touches real memory. Unbounded recursion traps <code>StackOverflow</code> instead of a host segfault. An ungranted effect traps <code>CapabilityDenied</code>. Integer overflow wraps, division by zero is a trap, and a garbage source is a clean parse error. <code>tests/containment.rs</code> pins each hostile scenario to its exact trap.</p>
 </div></section>
 
+<section id="compare" class="narr"><div class="wrap">
+  <h2>How it differs</h2>
+  <p class="lead">Real sandboxes solve the same problem in production, and they are large. Terrarium is the readable version, an interpreter whose whole reason to exist is the four bounds.</p>
+  <div class="cmp">
+    <div class="r"><b>WebAssembly and wasmtime</b><p>A production sandbox with fuel metering to bound execution and linear-memory limits to bound allocation. Robust and fast, but it means compiling your code to Wasm and embedding a full runtime.</p></div>
+    <div class="r"><b>seccomp</b><p>Filters the system calls a process may make, bounding effects at the kernel boundary. Powerful for OS-level isolation, but it is Linux-specific and coarse, and it says nothing about time, memory, or recursion inside the process.</p></div>
+    <div class="r"><b>V8 isolates</b><p>Embed untrusted JavaScript with per-isolate heap limits. Battle tested, but you are carrying an entire JavaScript engine to get it.</p></div>
+    <div class="r self"><b>Terrarium</b><p>A from-scratch interpreter, dependency-free, where fuel, a byte budget, a depth cap, and capabilities are the product rather than an afterthought. For any input script, run returns a value or a typed trap, never a panic, a hang, a host stack overflow, or an escape.</p></div>
+  </div>
+</div></section>
+
+<section id="primitives" class="narr"><div class="wrap">
+  <p class="eyebrow" style="text-align:center">The bounds that contain it</p>
+  <h2 style="margin-top:14px">Four limits, typed traps, and a determinism promise.</h2>
+  <p class="lead">Each bound turns a classic way to take down a host into a named, recoverable trap. The fuzzer and the containment test pin every one of them.</p>
+  <div class="pgrid">
+    <div class="pcard"><h3><span class="ptag">time</span> Fuel</h3><p>Every evaluation step costs one unit of fuel. Run out and you get <code>Trap::OutOfFuel</code>, so an infinite loop stops in bounded time.</p></div>
+    <div class="pcard"><h3><span class="ptag">space</span> Memory budget</h3><p>Strings, arrays, maps, and call frames are charged against a byte budget before they are allocated. Exceed it and you get <code>Trap::OutOfMemory</code> before real memory is touched.</p></div>
+    <div class="pcard"><h3><span class="ptag">stack</span> Depth cap</h3><p>Recursion is counted. Too deep and you get <code>Trap::StackOverflow</code> rather than a host segfault.</p></div>
+    <div class="pcard"><h3><span class="ptag">authority</span> Capabilities</h3><p>A script has no ambient authority. Effects like <code>print</code>, <code>input</code>, <code>now</code>, and <code>len</code> are reachable only if the host granted that exact name; everything else is <code>Trap::CapabilityDenied</code>.</p></div>
+    <div class="pcard"><h3><span class="ptag ok">typed</span> Traps, never panics</h3><p>Every failure surfaces as a named trap, from <code>DivByZero</code> to <code>Type</code> to <code>Parse</code>. A host panic would count as an <code>Internal</code> trap, and the fuzzer holds that count at zero.</p></div>
+    <div class="pcard"><h3><span class="ptag ok">reproducible</span> Determinism</h3><p>Integer overflow wraps and is documented, division or modulo by zero is a trap, and garbage source is a clean parse error. Same input, same outcome, every run.</p></div>
+  </div>
+</div></section>
+
 <section id="use" class="narr"><div class="wrap">
   <h2>Use it</h2>
+  <div class="srf">
+    <div class="r"><b>Library API</b><p>Build a <code>Sandbox::new(Limits::default())</code>, <code>grant</code> only the capabilities you want, and call <code>run</code>. You get back the result value or a typed <code>Trap</code>, plus whatever the host captured. Tune limits with <code>Limits::default().with_fuel(N)</code>.</p></div>
+    <div class="r"><b>CLI</b><p><code>terrarium run &lt;file&gt; [--fuel N] [--mem BYTES] [--depth D] [--grant cap,cap] [-- args...]</code>. Each run prints the value or the trap, with the fuel and memory it spent.</p></div>
+    <div class="r"><b>The language</b><p>Small on purpose: integers, booleans, strings, nil, <code>let</code> and assignment, arithmetic and short-circuit logic, <code>if</code> and <code>while</code>, functions with recursion, and arrays and maps. Builtins are reachable only through capabilities.</p></div>
+    <div class="r"><b>Tests and fuzzer</b><p><code>tests/fuzz.rs</code> throws ten thousand programs per run across five fixed seeds; <code>tests/containment.rs</code> pins each hostile scenario to its exact trap.</p></div>
+  </div>
   <pre class="term"><span class="cm"># build and run the test suite, including the fuzzer and containment gate</span>
 cargo build
 cargo test
