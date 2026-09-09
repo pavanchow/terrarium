@@ -3,25 +3,30 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Terrarium: a from-scratch sandbox that runs untrusted scripts safely, in Rust</title>
-<meta name="description" content="Terrarium by Pavan Nallamothu: a from-scratch scripting sandbox in pure Rust that runs untrusted code without letting it hang you, exhaust your memory, blow your stack, or touch anything you did not hand it. Fuel bounds time, a byte budget bounds allocation, a depth cap bounds recursion, and capabilities gate every effect.">
-<meta name="author" content="Pavan Nallamothu (pavanchow)">
-<meta name="keywords" content="sandbox, untrusted code, capability security, fuel metering, memory budget, resource limits, call depth cap, interpreter, scripting language, typed trap, containment, fuzzing, deterministic, dependency free, Rust, Pavan Nallamothu, pavanchow">
+<title>Terrarium: an untrusted-code sandbox in Rust | Pavan Nallamothu</title>
+<meta name="description" content="Terrarium is a from-scratch sandbox in pure Rust that runs untrusted code safely: fuel bounds time, a byte budget bounds memory, a depth cap bounds recursion, capabilities gate effects. By Pavan Nallamothu.">
+<meta name="keywords" content="Terrarium, untrusted-code sandbox, sandbox in Rust, run untrusted code safely, capability security, fuel metering, memory budget, resource limits, call depth cap, typed trap, interpreter sandbox, deterministic sandbox, dependency free Rust, sandboxing from scratch, Pavan Nallamothu, pavanchow">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+<meta name="author" content="Pavan Nallamothu">
+<link rel="author" href="https://github.com/pavanchow">
 <link rel="canonical" href="https://pavanchow.github.io/terrarium/">
 <link rel="icon" type="image/svg+xml" href="logo.svg">
-<link rel="author" href="https://github.com/pavanchow">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Terrarium: a from-scratch sandbox that runs untrusted scripts safely, in Rust">
-<meta property="og:description" content="Run untrusted code without letting it hang, exhaust memory, blow the stack, or escape. Fuel, a memory budget, a depth cap, and capabilities. Every input returns a value or a typed trap. By Pavan Nallamothu.">
+<meta property="og:site_name" content="Pavan Nallamothu">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Terrarium: an untrusted-code sandbox in Rust">
+<meta property="og:description" content="Run untrusted code without letting it hang, exhaust memory, blow the stack, or escape. Fuel, a memory budget, a depth cap, and capabilities. By Pavan Nallamothu.">
 <meta property="og:url" content="https://pavanchow.github.io/terrarium/">
-<meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="Terrarium: a from-scratch sandbox that runs untrusted scripts safely, in Rust">
-<meta name="twitter:description" content="Type a script, set the limits, grant what you choose, and watch the sandbox contain it: a value or a typed trap, never a hang or an escape.">
+<meta property="og:image" content="https://pavanchow.github.io/terrarium/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Terrarium by Pavan Nallamothu">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Terrarium: an untrusted-code sandbox in Rust">
+<meta name="twitter:description" content="Type a script, set the limits, grant what you choose, and watch the sandbox contain it: a value or a typed trap, never a hang or an escape. By Pavan Nallamothu.">
+<meta name="twitter:image" content="https://pavanchow.github.io/terrarium/og-image.png">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Terrarium","applicationCategory":"DeveloperApplication","softwareVersion":"0.1.0","operatingSystem":"Cross-platform","description":"Terrarium is a from-scratch scripting sandbox in pure Rust that runs untrusted code safely. Every evaluation step costs fuel, allocations are charged against a byte budget, recursion is depth capped, and effects are reachable only through granted capabilities. For any input script it returns a value or a typed trap, never a panic, hang, host stack overflow, or capability escape.","url":"https://pavanchow.github.io/terrarium/","author":{"@type":"Person","name":"Pavan Nallamothu"},"programmingLanguage":"Rust","codeRepository":"https://github.com/pavanchow/terrarium","license":"https://opensource.org/licenses/MIT"}
-</script>
-<script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Person","name":"Pavan Nallamothu","alternateName":"pavanchow","url":"https://github.com/pavanchow","sameAs":["https://github.com/pavanchow","https://hackerone.com/pavanchow"]}
+{"@context":"https://schema.org","@graph":[{"@type":"SoftwareApplication","@id":"https://pavanchow.github.io/terrarium/#software","name":"Terrarium","applicationCategory":"SecurityApplication","operatingSystem":"Linux, macOS, Windows","softwareVersion":"0.1.0","description":"Terrarium is a from-scratch scripting sandbox in pure Rust that runs untrusted code safely. Every evaluation step costs fuel, allocations are charged against a byte budget, recursion is depth capped, and effects are reachable only through granted capabilities. For any input script it returns a value or a typed trap, never a panic, hang, host stack overflow, or capability escape.","url":"https://pavanchow.github.io/terrarium/","image":"https://pavanchow.github.io/terrarium/og-image.png","programmingLanguage":"Rust","codeRepository":"https://github.com/pavanchow/terrarium","license":"https://opensource.org/licenses/MIT","datePublished":"2026-08-21","author":{"@id":"https://github.com/pavanchow#person"},"publisher":{"@id":"https://github.com/pavanchow#person"},"keywords":"untrusted-code sandbox, sandbox in Rust, capability security, fuel metering, memory budget, call depth cap, typed trap, Pavan Nallamothu","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"featureList":["Fuel metering to bound execution time","Byte budget to bound allocation","Call-depth cap to bound recursion","Capability gating for every effect","A value or a typed trap for any input, never a panic or escape"]},{"@type":"Person","@id":"https://github.com/pavanchow#person","name":"Pavan Nallamothu","alternateName":"pavanchow","url":"https://github.com/pavanchow","jobTitle":"Software Engineer and Security Researcher","knowsAbout":["Rust","sandboxing","capability security","resource limits","interpreters","application security"],"sameAs":["https://github.com/pavanchow","https://hackerone.com/pavanchow"]},{"@type":"WebSite","@id":"https://pavanchow.github.io/terrarium/#website","name":"Terrarium by Pavan Nallamothu","url":"https://pavanchow.github.io/terrarium/","author":{"@id":"https://github.com/pavanchow#person"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Pavan Nallamothu","item":"https://github.com/pavanchow"},{"@type":"ListItem","position":2,"name":"Terrarium","item":"https://pavanchow.github.io/terrarium/"}]},{"@type":"WebPage","url":"https://pavanchow.github.io/terrarium/","name":"Terrarium: an untrusted-code sandbox in Rust | Pavan Nallamothu","isPartOf":{"@id":"https://pavanchow.github.io/terrarium/#website"},"about":{"@id":"https://pavanchow.github.io/terrarium/#software"},"inLanguage":"en","author":{"@id":"https://github.com/pavanchow#person"}}]}
 </script>
 <style>
   :root {
@@ -418,6 +423,15 @@ terrarium run examples/escape.tr</pre>
 <footer class="site">
   <p>Terrarium is MIT licensed. Zero external dependencies, pure Rust standard library. Source, tests, and the fuzzer are on <a href="https://github.com/pavanchow/terrarium">GitHub</a>.</p>
   <p>By <span class="name">Pavan Nallamothu</span>.</p>
+  <nav aria-label="More open-source tools by Pavan Nallamothu" style="margin-top:28px;font-size:14px;line-height:1.9">
+    <p style="font-weight:600;margin-bottom:8px">More open-source tools by Pavan Nallamothu</p>
+    <a href="https://pavanchow.github.io/sprite/">Sprite, an embeddable scripting language in Rust</a> &middot;
+    <a href="https://pavanchow.github.io/kindling/">Kindling, a bytecode-compiled scripting language in Rust</a> &middot;
+    <a href="https://pavanchow.github.io/cocoon/">Cocoon, a rootless container runtime in Rust</a> &middot;
+    <a href="https://pavanchow.github.io/gatekeeper/">Gatekeeper, an auth server in Rust</a> &middot;
+    <a href="https://pavanchow.github.io/lint-owl/">Lint-Owl, a source-to-sink static analyzer in Rust</a> &middot;
+    <a href="https://github.com/pavanchow">All projects on GitHub</a>
+  </nav>
 </footer>
 
 <script>
