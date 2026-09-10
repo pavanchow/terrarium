@@ -6,6 +6,8 @@ Terrarium is a scripting sandbox written from scratch in pure Rust that runs unt
 
 **[Live demo](https://pavanchow.github.io/terrarium/)** · MIT licensed · pure Rust, zero dependencies
 
+Built from scratch by [Pavan Nallamothu](https://pavanchow.github.io/) ([LinkedIn](https://www.linkedin.com/in/pavanchow/), [GitHub](https://github.com/pavanchow)).
+
 Writing an interpreter is the easy part. Running someone else's script safely is the part everyone skips. Terrarium is built around that hard part. The little language exists to give the sandbox something to contain.
 
 ## The gap this fills
